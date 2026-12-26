@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useAuth } from "@clerk/nextjs";
+import { useSession } from "next-auth/react";
 import { Montserrat } from "next/font/google";
 
 import { cn } from "@/lib/utils";
@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 const font = Montserrat({ weight: '600', subsets: ['latin'] });
 
 export const LandingNavbar = () => {
-  const { isSignedIn } = useAuth();
+  const { status } = useSession();
+  const isSignedIn = status === "authenticated";
 
   return (
     <nav className="p-4 bg-transparent flex items-center justify-between">
@@ -24,7 +25,7 @@ export const LandingNavbar = () => {
         </h1>
       </Link>
       <div className="flex items-center gap-x-2">
-        <Link href={isSignedIn ? "/dashboard" : "/sign-up"}>
+        <Link href={isSignedIn ? "/dashboard" : "/sign-in"}>
           <Button variant="default" className="rounded-lg">
             Get Started
           </Button>

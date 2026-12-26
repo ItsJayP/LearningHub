@@ -1,12 +1,12 @@
-import { auth } from "@clerk/nextjs";
+import { auth } from "@/lib/auth";
 import { createUploadthing, type FileRouter } from "uploadthing/next";
 
 import { isAdmin } from "@/lib/admin";
 
 const f = createUploadthing();
  
-const handleAuth = () => { 
-  const { userId } = auth();
+const handleAuth = async () => { 
+  const { userId } = await auth();
   const isAuthorized = isAdmin(userId);
 
   if (!userId || !isAuthorized) {

@@ -1,4 +1,4 @@
-import { auth } from "@clerk/nextjs";
+import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
 import { db } from "@/lib/db";
@@ -6,7 +6,7 @@ import { columns } from "./_components/columns";
 import { DataTable } from "./_components/data-table";
 
 const CoursesPage = async () => {
-  const { userId } = auth();
+  const { userId } = await auth();
   
   if (!userId) {
     return redirect('/sign-in');

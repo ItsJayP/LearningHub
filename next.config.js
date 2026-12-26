@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [{ source: "/sign-up", destination: "/sign-in", permanent: false }];
+  },
   images: {
-    domains: ['utfs.io'],
+    domains: ['utfs.io', 'lh3.googleusercontent.com', 'avatars.githubusercontent.com'],
   },
     webpack: (config) => {
         config.externals.push({

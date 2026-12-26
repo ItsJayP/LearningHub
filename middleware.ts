@@ -1,12 +1,30 @@
-import { authMiddleware } from "@clerk/nextjs";
+import { getToken } from "next-auth/jwt";
+import { NextResponse, type NextRequest } from "next/server";
 
-// This example protects all routes including api/trpc routes
-// Please edit this to allow other routes to be public as needed.
-// See https://clerk.com/docs/references/nextjs/auth-middleware for more information about configuring your middleware
-export default authMiddleware({
-  publicRoutes: ["/", "/api/quiz/questions", "/api/webhook"],
-});
+const publicRoutes = ["/", "/sign-in", "/api/quiz/questions", "/api/webhook"];
+
+export default async function middleware(req: NextRequest) {
+  const { pathname, search } = req.nextUrl;
+
+  if (publicRoutes.includes(pathname) || pathname.startsWith("/api/auth/")) {
+    return NextResponse.next();
+  }
+
+  const token = await getToken({ req });
+
+  if (token) {
+    return NextResponse.next();
+  }
+
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const signInUrl = new URL("/sign-in", req.url);
+  signInUrl.searchParams.set("callbackUrl", `${pathname}${search}`);
+  return NextResponse.redirect(signInUrl);
+}
 
 export const config = {
-  matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)', "/api/get-token"],
+  matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
 };

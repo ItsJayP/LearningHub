@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { auth } from "@clerk/nextjs";
+import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
 import {
@@ -16,7 +16,7 @@ import History from "./history";
 type Props = {};
 
 const RecentActivityCard = async (props: Props) => {
-  const { userId } = auth();
+  const { userId } = await auth();
   if (!userId) {
     return redirect("/sign-in");
   }

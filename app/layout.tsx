@@ -2,7 +2,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 
-import { ClerkProvider } from '@clerk/nextjs'
+import { SessionProvider } from '@/components/provider/session-provider'
 
 import ToasterProvider from '@/components/provider/toaster-provider'
 import { ConfettiProvider } from '@/components/provider/confetti-provider'
@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <ClerkProvider>
+    <SessionProvider>
       <html lang="en">
         <link rel="icon" type="image/png" href="/logo.png" />
         <CrispProvider />
@@ -31,6 +31,6 @@ export default function RootLayout({
           {children}
         </body>
       </html>
-    </ClerkProvider>
+    </SessionProvider>
   )
 }

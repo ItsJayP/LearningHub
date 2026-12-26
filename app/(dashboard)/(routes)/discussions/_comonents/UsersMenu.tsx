@@ -4,7 +4,7 @@ import {
   useChatContext,
   LoadingChannels as LoadingUsers,
 } from "stream-chat-react";
-import { UserResource } from "@clerk/types";
+import type { Session } from "next-auth";
 import { Channel, UserResponse } from "stream-chat";
 import { Button } from "@/components/ui/button";
 import { map, set } from "zod";
@@ -13,7 +13,7 @@ import { resolve } from "path";
 import LoadingButton from "./LoadingButton";
 
 interface UsersMenuProps {
-  loggedInUser: UserResource;
+  loggedInUser: Session["user"];
   onClose: () => void;
   onChannelSelected: () => void;
 }

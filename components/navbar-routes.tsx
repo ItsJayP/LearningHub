@@ -1,16 +1,18 @@
 "use client";
 
 import { LogOut } from "lucide-react";
-import { UserButton, useAuth } from "@clerk/nextjs";
+import { useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 import { Button } from "./ui/button";
 import { isAdmin } from "@/lib/admin";
 import { SearchInput } from "./search-input";
+import { UserMenu } from "./user-menu";
 
 const NavbarRoutes = () => {
-  const { userId } = useAuth();
+  const { data: session } = useSession();
+  const userId = session?.user?.id;
   const pathname = usePathname();
 
   if (!userId) 
@@ -42,7 +44,7 @@ const NavbarRoutes = () => {
           </Button>
         </Link>
       ) : null}
-      <UserButton afterSignOutUrl="/" />
+      <UserMenu />
     </div>
     </>
   );

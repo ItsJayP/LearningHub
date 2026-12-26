@@ -4,13 +4,13 @@ import {
   ChannelPreviewMessenger,
   ChannelPreviewUIComponentProps,
 } from "stream-chat-react";
-import { UserResource } from "@clerk/types";
+import type { Session } from "next-auth";
 
 import MenuBar from "./chat-menubar";
 import UsersMenu from "./UsersMenu";
 
 interface ChatSidebarProps {
-  user: UserResource;
+  user: Session["user"];
   show: boolean;
   onClose: () => void;
 }

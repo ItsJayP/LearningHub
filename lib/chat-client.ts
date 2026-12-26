@@ -1,11 +1,12 @@
-import { useUser } from "@clerk/nextjs";
+import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { StreamChat } from "stream-chat";
 
 import { env } from "./env";
 
 export default function useInitializeChatClient() {
-  const { user } = useUser();
+  const { data: session } = useSession();
+  const user = session?.user;
   const [chatClient, setChatClient] = useState<StreamChat | null>(null);
 
   useEffect(() => {
@@ -17,8 +18,8 @@ export default function useInitializeChatClient() {
       .connectUser(
         {
           id: user.id,
-          name: user.fullName || user.id,
-          image: user.imageUrl,
+          name: user.name || user.id,
+          image: user.image || undefined,
         },
         async () => {
           const response = await fetch("/api/get-token");
@@ -39,7 +40,7 @@ export default function useInitializeChatClient() {
         .catch((error) => console.error("Failed to disconnect user", error))
         .then(() => console.log("Connection closed"));
     };
-  }, [user?.id, user?.fullName, user?.imageUrl]);
+  }, [user?.id, user?.name, user?.image]);
 
   return chatClient;
 }

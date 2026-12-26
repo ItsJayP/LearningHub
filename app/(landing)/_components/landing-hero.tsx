@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useAuth } from "@clerk/nextjs";
+import { useSession } from "next-auth/react";
 import TypewriterComponent from "typewriter-effect";
 
 import { Button } from "@/components/ui/button";
 
 export const LandingHero = () => {
-  const { isSignedIn } = useAuth();
+  const { status } = useSession();
+  const isSignedIn = status === "authenticated";
 
   return (
     <div className="font-bold py-36 text-center space-y-5">
@@ -32,7 +33,7 @@ export const LandingHero = () => {
         Learn using AI 10x faster.
       </div>
       <div>
-        <Link href={isSignedIn ? "/dashboard" : "/sign-up"}>
+        <Link href={isSignedIn ? "/dashboard" : "/sign-in"}>
           <Button variant="default" className="md:text-lg p-4 md:p-6 rounded-lg font-semibold">
             Start Learning For Free
           </Button>
